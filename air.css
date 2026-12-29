@@ -1,0 +1,155 @@
+.moonStory{color:#fed897;font-size:14px;margin-top:13px}
+section .mapcredit{font-size:12px;color:#adc0da}
+#airLab{--accent:#a8dcff;position:fixed;inset:0;background:radial-gradient(ellipse at 73% 45%,#132c4a,#050c19 65%,#02060d);z-index:2147483600;isolation:isolate;color:#f2f7ff;font:16px/1.5 "Microsoft YaHei",sans-serif;overflow:hidden;animation:airFade .45s both}
+#airLab.amber{--accent:#ffcd93;background:radial-gradient(ellipse at 74% 54%,#482f25,#0d101b 53%,#040914)}
+@keyframes airFade{from{opacity:0}to{opacity:1}}
+#airLab *{box-sizing:border-box}
+#airLab canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;pointer-events:auto;cursor:grab}
+#airLab button{font:inherit;letter-spacing:0;line-height:1.4;min-height:36px;padding:8px 16px}
+.airHead,.airHint{position:absolute;display:flex;align-items:center;gap:24px;letter-spacing:3px;font-size:12px;color:var(--accent);left:5%;top:4%}
+.airHead button{letter-spacing:1px!important}
+.airHint{inset:auto 4% 4% auto;font-size:13px;letter-spacing:1px;color:#ccdaf0;text-shadow:0 1px 6px #000;pointer-events:none}
+.airMenu{position:absolute;left:5%;top:52%;transform:translateY(-50%);width:min(33vw,470px);max-height:79%;overflow:auto;scrollbar-width:thin}
+.airTitle{font:600 clamp(27px,3.2vw,55px)/1.3 "Noto Serif SC",serif;letter-spacing:5px;margin:0 0 2vh}
+#airLab .layers button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #b3d8ff25;border-left:2px solid transparent;border-radius:0;background:none;padding:clamp(6px,1.25vh,16px) 14px}
+#airLab .layers button:is([aria-pressed=true],:hover){border-left-color:var(--accent);background:linear-gradient(90deg,#93c0e31f,transparent);color:var(--accent)}
+.layers b{font-size:clamp(16px,1.28vw,21px);font-weight:600}
+.layers span{float:right;color:var(--accent);font:14px/1.8 Georgia,"Microsoft YaHei",sans-serif}
+.layers small{display:block;margin-top:4px;font-size:clamp(13px,1vw,16px);color:#c0cee1;line-height:1.55}
+.layers button:not([aria-pressed=true]) .cause{display:none}
+.layers .cause{color:#ffe2ae;border-left:2px solid #ffcb7c88;padding-left:10px;margin-top:9px}
+#airLab .notes b{flex:none}
+#airLab .notes span{max-width:50em;line-height:1.6}
+.acts,.control{display:flex;gap:10px;align-items:center;margin-top:2vh;flex-wrap:wrap}
+#airLab .acts button{background:var(--accent);color:#06182c;font-weight:bold}
+.viewer:not([hidden]){position:absolute;right:3%;top:50%;transform:translateY(-50%);width:57%;max-height:94%;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:clamp(15px,2vw,35px);background:#08111fee;border:1px solid #adcfec44;border-radius:18px;box-shadow:0 24px 80px #0008;animation:airFade .4s both;backdrop-filter:blur(18px)}
+#airLab .closeView{position:absolute;top:16px;right:16px;font-size:14px}
+.vTitle{font-size:clamp(20px,2vw,34px);padding-right:110px;color:var(--accent);font-weight:600}
+.vDesc{line-height:1.75;color:#dbe5f3}
+.vWindow{position:relative;background:#02060c;border-radius:9px;overflow:hidden;flex:none;min-height:140px}
+.vWindow.photo{display:grid;place-items:center;height:min(46vh,33vw)}
+.vWindow img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+.viewer .control{flex-wrap:nowrap;margin:0}
+.viewer input{min-width:50px;flex:1;accent-color:var(--accent);cursor:pointer}
+.viewer a{color:#b5c8df;font-size:12px}
+.pressure{padding:6%;background:linear-gradient(#38251e99,#090e1a)}
+.reading{font:38px Georgia,serif;color:var(--accent);margin-top:8px}
+.gauge{height:8px;background:#59627655;border-radius:6px;overflow:hidden;margin:18px 0}
+.gauge i{display:block;height:100%;background:linear-gradient(90deg,#eea465,#f7da9f)}
+.pressure small{color:#bbccda}.wind{min-height:4em}
+@media(max-width:759px),(max-aspect-ratio:98/100){
+.airHead{top:2%;left:4%;gap:12px;font-size:10px;letter-spacing:1px}
+.airMenu{inset:43% 0 0;transform:none;width:100%;max-height:none;padding:14px 5% 24px;background:linear-gradient(#070f1cf7,#050a13)}
+.airTitle{font-size:23px;margin-bottom:6px}.layers small{font-size:12px;margin-top:1px}
+#airLab .layers button{padding:6px 10px}.layers span{font-size:12px}
+.airHint{top:39%;bottom:auto;left:4%;font-size:11px;letter-spacing:0}
+.acts{margin-top:10px;position:sticky;bottom:0;background:#070f1c}
+.viewer:not([hidden]){inset:8% 2% auto;transform:none;width:auto;max-height:90%;font-size:14px}
+.vWindow.photo{height:39vh}.vTitle{font-size:19px}.viewer .control button{font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){#airLab,.viewer:not([hidden]){animation:none}}
+
+.viewer .control[hidden]{display:none} #airLab .filmKey{font-size:14px;color:var(--accent);align-self:flex-start}body:has(#airLab){overflow:hidden}.viewer video{animation:airFade .55s both} .viewer .vWindow img{animation:airFade .42s both}
+.zoomNote{position:absolute;bottom:5px;left:9px;color:#d6e5fa;background:#030912a8;padding:3px 7px;border-radius:4px;font-size:11px;pointer-events:none} @media(max-width:759px){#airLab:has(.viewer:not([hidden])) .airMenu{visibility:hidden} .airHead span{letter-spacing:1px}}
+/* Adjacent observation actions stay together on narrow screens. */
+body:has(#airLab){overflow:hidden}
+#airLab [hidden]{display:none!important}
+#airLab .sky,#airLab .scene{pointer-events:none}
+#airLab .sky{opacity:.87}
+#airLab.blue{background:radial-gradient(ellipse at 92% 50%,#103158,#040b17 60%,#010610)}
+#airLab .airHead{z-index:4}
+#airLab .airMenu{width:min(35vw,480px);transition:transform .5s,opacity .4s;scrollbar-width:thin}
+#airLab .airTitle{font-weight:500}
+#airLab .airHint{letter-spacing:.5px}
+#airLab .layers button[aria-pressed=true]{background:linear-gradient(90deg,#9fceff17,transparent);border-left-color:#8cdcff}
+#airLab.flyingAir .airMenu{opacity:0;transform:translate(-75%,-50%);pointer-events:none;visibility:hidden}
+#airLab.flyingAir .airHint{display:none}
+#airLab.flyingAir .airHead span{display:none}
+#airLab.flyingAir .airHead{top:18px;left:3%}
+#airLab.flyingAir .ink{cursor:default}
+.deck{position:absolute;bottom:0;left:0;width:100%;padding:44px 6% 22px;background:linear-gradient(transparent,#030914ec 28%,#030812 90%);color:#e2ecfa;animation:airFade .55s}
+.notes,.flightControls,.byline{display:flex;align-items:center;gap:18px}
+.notes b{font-size:clamp(17px,1.55vw,26px);color:var(--accent);white-space:nowrap}
+.notes span{font-size:clamp(14px,1.12vw,18px)}
+.flightControls{margin:16px 0 12px;gap:10px}
+.flightControls input{flex:1;min-width:10px;accent-color:var(--accent);cursor:pointer}
+#airLab .flightControls button{font-size:14px;padding:7px 18px;white-space:nowrap}
+.byline{justify-content:space-between;font-size:12px;color:#96a8c2}
+.byline a,.proof a{color:#bfd3eb;font-size:12px}
+#airLab .readout{position:absolute;top:17px;right:3%;text-align:right;text-shadow:0 2px 10px #01050a;pointer-events:none}
+#airLab .readout strong,#airLab .readout span{display:block}
+#airLab .readout span{font-size:12px;color:#c9ddfa}
+#airLab .readout strong{font:normal clamp(18px,2vw,32px) Georgia,"Microsoft YaHei",sans-serif;letter-spacing:1px;color:var(--accent)}
+.proof{position:absolute;inset:0;background:#010711f7;display:grid;align-content:center;justify-items:center;gap:16px;z-index:8;padding:4%;animation:airFade .4s;overflow:auto}
+.proof img{height:auto;max-height:62vh;max-width:100%;object-fit:contain}
+.proof div{max-width:690px;line-height:1.75}
+@media(max-width:759px),(max-aspect-ratio:98/100){
+ #airLab .airMenu{width:100%}
+ #airLab .deck{padding:38px 5% 16px}
+ #airLab .notes{display:block}
+ #airLab .notes b{display:block;margin-bottom:6px}
+ .flightControls{flex-wrap:wrap;gap:7px}
+ #airLab .flightControls button{font-size:13px;padding:6px 10px}
+ .flightControls input{min-width:35vw}
+ .byline{display:block;font-size:11px}
+ .byline a{display:block;margin-top:5px}
+ .airHead span{letter-spacing:1px}
+ #airLab .readout strong{font-size:17px}
+ #airLab .airHint{font-size:10px;letter-spacing:0}
+ .proof{font-size:14px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #airLab .deck{padding:15px 3% 4px}
+ .flightControls{margin:3px 0}
+ .notes span,.byline{font-size:11px}
+ #airLab .airMenu{max-height:68%}
+}
+
+#airLab .flightControls input{touch-action:pan-y} 
+#airLab .doran{display:block;margin-top:16px;font-size:14px;color:#ffdaa1;border:1px solid #e7c89170;background:#291e15a8;padding:10px 16px}
+#airLab .jFilm{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;overflow:auto;background:#02060dfc;padding:14px}
+.jFilm iframe,.jFilm video,.jFilm>div{width:min(94vw,calc((100dvh - 205px)*1.7778),1120px);border:none}
+.jFilm iframe,.jFilm video{aspect-ratio:16/9;display:block;background:#000;flex:none}
+.jFilm>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jFilm small,.jFilm span{text-align:center;line-height:1.65;color:#bed1e4;font-size:12px;max-width:850px}
+.jFilm a{color:#ffdb9e}
+#airLab .jFilm button{white-space:nowrap;font-size:13px}
+#airLab .flightControls input[hidden],#airLab .flightControls button[hidden]{display:none}
+@media(max-height:480px){#airLab .jFilm{justify-content:flex-start}.jFilm iframe,.jFilm video,.jFilm>div{width:min(90vw,130dvh)}}
+
+
+#airLab .jFilm video[aria-label*="朱诺号"]{width:min(94vw,1320px);max-height:60dvh;aspect-ratio:2000/756;object-fit:contain}
+#airLab .polarKey{color:#071b22;background:#a2f5dd;border-color:transparent}
+#airLab .polarView[open]{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;width:100%;height:100%;max-width:none;max-height:none;padding:0;margin:0;border:0;border-radius:0;background:#030a14;color:#f2f8ff;animation:airFade .5s}
+.polarSky{position:relative;overflow:hidden;background:#01050b;touch-action:none;user-select:none}
+.polarSky.panSky{cursor:grab}
+.polarSky.panSky:active{cursor:grabbing}
+.polarSky video{position:absolute;max-width:none;pointer-events:none;animation:airFade .6s}
+.polarSky output:not(:empty){position:absolute;inset:44% 6% auto;text-align:center}
+.polarTop,.polarActions,.polarActions [role=group]{display:flex;align-items:center;gap:8px}
+.polarTop{position:absolute;top:3%;left:4%;right:4%;justify-content:space-between;pointer-events:none}
+.polarTop span,.polarTop button{background:#051122bc;backdrop-filter:blur(12px);border-radius:30px}
+.polarTop span{font-size:13px;color:#bdfce7;padding:7px 14px}
+.polarTop button{pointer-events:auto}
+#airLab .polarView button{font-size:14px;white-space:nowrap;padding:8px 15px}
+.polarBar{padding:18px 4%;display:grid;gap:6px 16px;grid-template-columns:1fr auto;background:linear-gradient(120deg,#07192a,#020811)}
+.polarStory b,.polarStory span{display:block}
+.polarStory b{font:400 24px var(--kid);color:#b5f6e3}
+.polarStory span{font-size:14px;color:#e3ebf8;margin-top:5px}
+.polarCredit{font-size:12px;color:#a7bcd0;grid-column:1/-1}
+.polarCredit a{font-size:12px;color:#bed9ec}
+.polarActions [role=group]{background:#050b15;border:1px solid #a2d6e447;border-radius:25px;padding:3px;gap:2px}
+.polarActions button[aria-pressed]{border:0;background:none}
+#airLab .polarActions button[aria-pressed=true]{color:#051a25;background:#a2f5dd}
+@media(max-width:920px){
+ .polarBar{display:flex;flex-direction:column;gap:12px;padding:14px 4% max(14px,env(safe-area-inset-bottom))}
+ .polarActions{gap:6px;flex-wrap:wrap}
+ #airLab .polarView button{font-size:13px;padding:7px 10px}
+ .polarCredit,.polarCredit a{font-size:11px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .polarBar{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:6px 2%}
+ .polarStory b{font-size:17px}.polarStory span{font-size:11px;margin:0}
+ .polarTop{top:8px;left:2%;right:2%}
+}
+@media(prefers-reduced-motion:reduce){#airLab .polarView[open],.polarSky video{animation:none}}
